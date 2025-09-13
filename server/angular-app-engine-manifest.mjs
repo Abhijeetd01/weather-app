@@ -1,6 +1,6 @@
 
 export default {
-  basePath: '/',
+  basePath: '/weather-app',
   supportedLocales: {
   "en-US": ""
 },
