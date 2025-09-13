@@ -1,11 +1,14 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';       // correct import
+import { RouterModule } from '@angular/router';       // correct import
+import { Weather } from './weather/weather';         // your Weather component
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,                    // required for standalone component
+  imports: [CommonModule, RouterModule, Weather],  // import modules & child component
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']             // note: styleUrls (plural)
 })
 export class App {
   protected readonly title = signal('weather-app');

@@ -1,0 +1,19 @@
+<div class="weather-container">
+    <h2>Weather App</h2>
+    
+    <form (submit)="getWeather(); $event.preventDefault()">
+      <input type="text" placeholder="Enter city" [(ngModel)]="city" name="city"/>
+      <button type="submit">Get Weather</button>
+    </form>
+  
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  
+    <div *ngIf="weatherData" class="weather-info">
+      <h3>{{ weatherData.name }}, {{ weatherData.sys.country }}</h3>
+      <p><strong>Temperature:</strong> {{ weatherData.main.temp }} °C</p>
+      <p><strong>Condition:</strong> {{ weatherData.weather[0].description | titlecase }}</p>
+      <p><strong>Humidity:</strong> {{ weatherData.main.humidity }}%</p>
+      <p><strong>Wind:</strong> {{ weatherData.wind.speed }} m/s</p>
+    </div>
+  </div>
+  
